@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saidolim — Frontend Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --card: #16161f;
+      --border: rgba(255,255,255,0.07);
+      --accent: #7c6af7;
+      --accent2: #f7916a;
+      --green: #4affa0;
+      --text: #e8e8f0;
+      --muted: #7a7a9a;
+      --light: #c0c0d8;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Space Grotesk', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+ 
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 5rem;
+      background: rgba(10,10,15,0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .lang-btn {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+      padding: 0.35rem 0.9rem; border-radius: 20px;
+      border: 1px solid var(--accent); color: var(--accent);
+      background: transparent; cursor: pointer; transition: all 0.2s; text-transform: uppercase;
+    }
+    .lang-btn:hover { background: var(--accent); color: white; }
+ 
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; padding: 9rem 5rem 5rem;
+      position: relative;
+    }
+    
+    .glow1 {
+      position: fixed; top: 15%; left: 25%; width: 550px; height: 550px;
+      border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(124,106,247,0.13) 0%, transparent 70%);
+      animation: pulse 5s ease-in-out infinite;
+    }
+    .glow2 {
+      position: fixed; bottom: 5%; right: 5%; width: 380px; height: 380px;
+      border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(247,145,106,0.1) 0%, transparent 70%);
+      animation: pulse 5s ease-in-out 2.5s infinite;
+    }
+    @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.12);} }
+ 
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--green);
+      border: 1px solid rgba(74,255,160,0.3); border-radius: 20px;
+      padding: 0.4rem 1rem; margin-bottom: 2rem; width: fit-content;
+      opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+    }
+    .badge::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green); animation: blink 1.5s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+ 
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3.5rem, 7vw, 7rem);
+      font-weight: 800; line-height: 1.0; letter-spacing: -3px;
+      opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+    }
+    .hero h1 .role {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-style: italic;
+    }
+    .hero-desc {
+      margin-top: 1.8rem; font-size: 1.05rem; line-height: 1.75;
+      color: var(--muted); max-width: 520px;
+      opacity: 0; animation: fadeUp 0.7s 0.6s forwards;
+    }
+    .hero-btns {
+      margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.7s 0.8s forwards;
+    }
+    .btn-primary {
+      background: var(--accent); color: white;
+      padding: 0.9rem 2.2rem; border-radius: 6px;
+      font-size: 0.9rem; font-weight: 600; text-decoration: none;
+      transition: all 0.25s; box-shadow: 0 0 30px rgba(124,106,247,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(124,106,247,0.55); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      padding: 0.9rem 2.2rem; border-radius: 6px;
+      font-size: 0.9rem; font-weight: 600; text-decoration: none;
+      border: 1px solid var(--border); transition: all 0.25s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+ 
+    .hero-stats {
+      margin-top: 4rem; display: flex; gap: 3.5rem;
+      opacity: 0; animation: fadeUp 0.7s 1s forwards;
+    }
+    .stat-num {
+      font-family: 'Syne', sans-serif; font-size: 2.3rem; font-weight: 800;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+ 
+    @keyframes fadeUp { from{opacity:0;transform:translateY(25px)} to{opacity:1;transform:translateY(0)} }
+ 
+    /* SECTION COMMONS */
+    .section-label {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 800; letter-spacing: -1px; margin-bottom: 3rem;
+    }
+ 
+    /* SKILLS */
+    .skills-section {
+      padding: 6rem 5rem;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 1rem; }
+    .skill-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem; text-align: center; transition: all 0.3s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 12px 40px rgba(124,106,247,0.15); }
+    .skill-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .skill-name { font-size: 0.88rem; font-weight: 600; color: var(--light); }
+ 
+    /* PROJECTS */
+    .projects-section { padding: 6rem 5rem; }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; transition: all 0.3s;
+    }
+    .project-card:hover { border-color: rgba(124,106,247,0.4); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .project-thumb {
+      height: 190px; display: flex; align-items: center;
+      justify-content: center; font-size: 4rem;
+    }
+    .p1 { background: linear-gradient(135deg, #1a1a3e, #2d1b69); }
+    .p2 { background: linear-gradient(135deg, #1a2e1a, #1b4d2d); }
+    .p3 { background: linear-gradient(135deg, #2e1a1a, #4d2d1b); }
+    .project-body { padding: 1.5rem; }
+    .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .tag { font-size: 0.7rem; font-weight: 600; padding: 0.25rem 0.7rem; border-radius: 20px; background: rgba(124,106,247,0.15); color: var(--accent); }
+    .tag.o { background: rgba(247,145,106,0.15); color: var(--accent2); }
+    .tag.g { background: rgba(74,255,160,0.12); color: var(--green); }
+    .project-title { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .project-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      margin-top: 1.2rem; font-size: 0.82rem; font-weight: 600;
+      color: var(--accent); text-decoration: none; transition: gap 0.2s;
+    }
+    .project-link:hover { gap: 0.8rem; }
+    .project-link.disabled { color: var(--muted); cursor: default; opacity: 0.7; }
+    .project-thumb.custom-thumb { background-size: cover; background-position: center; font-size: 0; }
+    .project-card-remove {
+      position: absolute; top: 0.6rem; right: 0.6rem; width: 26px; height: 26px;
+      border-radius: 50%; border: none; background: rgba(0,0,0,0.55); color: var(--light);
+      font-size: 0.9rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .project-card-remove:hover { background: var(--accent2); color: white; }
+    .project-card.is-custom { position: relative; }
+ 
+    /* ADD PROJECT CARD */
+    .project-card.add-card {
+      border: 2px dashed var(--border); background: transparent;
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      cursor: pointer; min-height: 300px; transition: all 0.3s;
+    }
+    .project-card.add-card:hover { border-color: var(--accent); }
+    .add-card .plus {
+      font-size: 2.6rem; color: var(--accent); margin-bottom: 0.6rem;
+      width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--accent);
+      display: flex; align-items: center; justify-content: center; line-height: 1;
+    }
+    .add-card .add-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+ 
+    /* MODAL */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+      display: none; align-items: center; justify-content: center;
+      z-index: 1000; padding: 1.5rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 2rem; max-width: 420px; width: 100%; max-height: 90vh; overflow-y: auto;
+    }
+    .modal-box h3 { font-family: 'Syne', sans-serif; margin-bottom: 1.4rem; font-size: 1.3rem; }
+    .modal-field { margin-bottom: 1rem; }
+    .modal-field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.4rem; }
+    .modal-field input[type="text"], .modal-field textarea {
+      width: 100%; padding: 0.7rem 0.9rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg2); color: var(--text); font-family: inherit; font-size: 0.85rem;
+    }
+    .modal-field textarea { resize: vertical; min-height: 60px; }
+    .modal-field input[type="file"] { color: var(--muted); font-size: 0.8rem; }
+    .modal-field input:focus, .modal-field textarea:focus { outline: none; border-color: var(--accent); }
+    .modal-actions { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+    .modal-btn-cancel {
+      flex: 1; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border);
+      background: transparent; color: var(--text); cursor: pointer; font-family: inherit; font-size: 0.85rem;
+    }
+    .modal-btn-save {
+      flex: 1; padding: 0.75rem; border-radius: 8px; border: none;
+      background: var(--accent); color: white; font-weight: 600; cursor: pointer; font-family: inherit; font-size: 0.85rem;
+    }
+    .modal-btn-cancel:hover { border-color: var(--accent); }
+    .modal-btn-save:hover { box-shadow: 0 0 25px rgba(124,106,247,0.5); }
+ 
+    /* CONTACT */
+    .contact-section {
+      padding: 6rem 5rem; background: var(--bg2);
+      border-top: 1px solid var(--border); text-align: center;
+    }
+    .contact-section .section-title { text-align: center; }
+    .contact-desc { font-size: 1rem; color: var(--muted); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.7; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.85rem 1.8rem; border-radius: 8px;
+      font-size: 0.88rem; font-weight: 600; text-decoration: none;
+      border: 1px solid var(--border); color: var(--light); transition: all 0.25s;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+ 
+    /* FOOTER */
+    footer {
+      padding: 2rem 5rem; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer .foot { font-size: 0.82rem; color: var(--muted); }
+    footer .foot span { color: var(--accent); }
+ 
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+ 
+    @media(max-width:768px){
+      nav{padding:1rem 1.5rem;}
+      .nav-links{display:none;}
+      .hero{padding:7rem 1.5rem 3rem;}
+      .hero h1{letter-spacing:-2px;}
+      .hero-stats{gap:2rem;}
+      .skills-section,.projects-section,.contact-section{padding:4rem 1.5rem;}
+      footer{padding:1.5rem;flex-direction:column;gap:0.5rem;text-align:center;}
+    }
+  </style>
+</head>
+<body>
+ 
+<nav>
+  <div class="nav-logo">Saidolim.</div>
+  <ul class="nav-links">
+    <li><a href="#skills" data-en="Skills" data-uz="Ko'nikmalar">Skills</a></li>
+    <li><a href="#projects" data-en="Projects" data-uz="Loyihalar">Projects</a></li>
+    <li><a href="#contact" data-en="Contact" data-uz="Aloqa">Contact</a></li>
+    <li><button class="lang-btn" onclick="toggleLang()">UZ</button></li>
+  </ul>
+</nav>
+ 
+<section class="hero">
+  <div class="glow1"></div>
+  <div class="glow2"></div>
+ 
+  <div class="badge" data-en="Available for work" data-uz="Ish uchun tayyor">Available for work</div>
+ 
+  <h1>
+    <div data-en="Saidolim" data-uz="Saidolim">Saidolim</div>
+    <div class="role" data-en="Frontend Dev." data-uz="Frontend Dev.">Frontend Dev.</div>
+  </h1>
+ 
+  <p class="hero-desc" data-en="I craft fast, beautiful and interactive web experiences with modern tech. Based in Uzbekistan — working worldwide." data-uz="Men zamonaviy texnologiyalar bilan tez, chiroyli va interaktiv veb tajribalar yarataman. O'zbekistonda — butun dunyo uchun.">
+    I craft fast, beautiful and interactive web experiences with modern tech. Based in Uzbekistan — working worldwide.
+  </p>
+ 
+  <div class="hero-btns">
+    <a href="#projects" class="btn-primary" data-en="View My Work" data-uz="Ishlarimni Ko'rish">View My Work</a>
+    <a href="#contact" class="btn-outline" data-en="Hire Me" data-uz="Meni Yollang">Hire Me</a>
+  </div>
+ 
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">2+</div>
+      <div class="stat-label" data-en="Years Experience" data-uz="Yillik Tajriba">Years Experience</div>
+    </div>
+    <div>
+      <div class="stat-num">15+</div>
+      <div class="stat-label" data-en="Projects Done" data-uz="Tugatilgan Loyihalar">Projects Done</div>
+    </div>
+    <div>
+      <div class="stat-num">10+</div>
+      <div class="stat-label" data-en="Happy Clients" data-uz="Mamnun Mijozlar">Happy Clients</div>
+    </div>
+  </div>
+</section>
+ 
+<section class="skills-section" id="skills">
+  <div class="section-label reveal" data-en="What I Know" data-uz="Nimalарни Bilaman">What I Know</div>
+  <h2 class="section-title reveal" data-en="My Skills" data-uz="Mening Ko'nikmalarim">My Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal"><div class="skill-icon">🌐</div><div class="skill-name">HTML5</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">🎨</div><div class="skill-name">CSS3</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">⚡</div><div class="skill-name">JavaScript</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">⚛️</div><div class="skill-name">React</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">💚</div><div class="skill-name">Vue.js</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">🔧</div><div class="skill-name">Git & GitHub</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">📱</div><div class="skill-name">Responsive</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">🚀</div><div class="skill-name">Performance</div></div>
+  </div>
+</section>
+ 
+<section class="projects-section" id="projects">
+  <div class="section-label reveal" data-en="My Work" data-uz="Mening Ishlarim">My Work</div>
+  <h2 class="section-title reveal" data-en="Featured Projects" data-uz="Tanlangan Loyihalar">Featured Projects</h2>
+  <div class="projects-grid" id="projectsGrid">
+    <div class="project-card reveal">
+      <div class="project-thumb p1">🐍</div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag">JavaScript</span><span class="tag o">Canvas</span></div>
+        <div class="project-title" data-en="Snake Game" data-uz="Ilon O'yini">Snake Game</div>
+        <p class="project-desc" data-en="A classic snake game built with vanilla JS and HTML canvas, with score and high score tracking." data-uz="Vanilla JS va HTML canvas'da yasalgan klassik ilon o'yini, ochko va rekordni saqlab boradi.">A classic snake game built with vanilla JS and HTML canvas, with score and high score tracking.</p>
+        <span class="project-link disabled" data-en="Not deployed yet" data-uz="Hali joylanmagan">Not deployed yet</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-thumb p2">🧩</div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag">HTML5</span><span class="tag o">CSS3</span></div>
+        <div class="project-title" data-en="Flex — SaaS Landing" data-uz="Flex — SaaS Sahifasi">Flex — SaaS Landing</div>
+        <p class="project-desc" data-en="A landing page concept for a SaaS business platform, with signup form and trusted-by section." data-uz="SaaS biznes platformasi uchun kirish sahifasi konsepti, ro'yxatdan o'tish formasi va mijozlar bloki bilan.">A landing page concept for a SaaS business platform, with signup form and trusted-by section.</p>
+        <span class="project-link disabled" data-en="Not deployed yet" data-uz="Hali joylanmagan">Not deployed yet</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-thumb p3">🛋️</div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag">HTML5</span><span class="tag g">CSS3</span></div>
+        <div class="project-title" data-en="DecBase — Interior Landing" data-uz="DecBase — Interyer Sahifasi">DecBase — Interior Landing</div>
+        <p class="project-desc" data-en="An interior design studio landing page with stats section and clean modern layout." data-uz="Interyer dizayn studiyasi uchun statistik blok va toza zamonaviy tuzilishga ega sahifa.">An interior design studio landing page with stats section and clean modern layout.</p>
+        <span class="project-link disabled" data-en="Not deployed yet" data-uz="Hali joylanmagan">Not deployed yet</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-thumb p1">☕</div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag">HTML5</span><span class="tag o">CSS3</span></div>
+        <div class="project-title" data-en="Roastline — Espresso Truck" data-uz="Roastline — Espresso Furgoni">Roastline — Espresso Truck</div>
+        <p class="project-desc" data-en="A mobile espresso & event catering brand site with booking flow and a warm espresso-copper design." data-uz="Mobil espresso va tadbir xizmati brendi sayti, bron qilish oqimi va issiq espresso-mis dizayni bilan.">A mobile espresso & event catering brand site with booking flow and a warm espresso-copper design.</p>
+        <span class="project-link disabled" data-en="Not deployed yet" data-uz="Hali joylanmagan">Not deployed yet</span>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-thumb p2">🥗</div>
+      <div class="project-body">
+        <div class="project-tags"><span class="tag">HTML5</span><span class="tag g">CSS3</span></div>
+        <div class="project-title" data-en="Omnifood — Meal Delivery Landing" data-uz="Omnifood — Ovqat Yetkazish Sahifasi">Omnifood — Meal Delivery Landing</div>
+        <p class="project-desc" data-en="A healthy meal subscription landing page with testimonials and a pricing section." data-uz="Sog'lom ovqat obunasi uchun sahifa, fikr-mulohazalar va narxlar bloki bilan.">A healthy meal subscription landing page with testimonials and a pricing section.</p>
+        <span class="project-link disabled" data-en="Not deployed yet" data-uz="Hali joylanmagan">Not deployed yet</span>
+      </div>
+    </div>
+    <div class="project-card add-card reveal" id="addProjectCard" onclick="openProjectModal()">
+      <div class="plus">+</div>
+      <div class="add-label" data-en="Add New Project" data-uz="Yangi Loyiha Qo'shish">Add New Project</div>
+    </div>
+  </div>
+</section>
+
+<div class="modal-overlay" id="projectModal">
+  <div class="modal-box">
+    <h3 data-en="Add New Project" data-uz="Yangi Loyiha Qo'shish">Add New Project</h3>
+    <div class="modal-field">
+      <label data-en="Title" data-uz="Nomi">Title</label>
+      <input type="text" id="pmTitle" placeholder="Masalan: Portfolio v2"/>
+    </div>
+    <div class="modal-field">
+      <label data-en="Description" data-uz="Tavsif">Description</label>
+      <textarea id="pmDesc" placeholder="Qisqacha nima haqida"></textarea>
+    </div>
+    <div class="modal-field">
+      <label data-en="Tags (comma separated)" data-uz="Teglar (vergul bilan)">Tags (comma separated)</label>
+      <input type="text" id="pmTags" placeholder="React, CSS3"/>
+    </div>
+    <div class="modal-field">
+      <label data-en="Live Link (optional)" data-uz="Havola (ixtiyoriy)">Live Link (optional)</label>
+      <input type="text" id="pmLink" placeholder="https://..."/>
+    </div>
+    <div class="modal-field">
+      <label data-en="Thumbnail Image (optional)" data-uz="Rasm (ixtiyoriy)">Thumbnail Image (optional)</label>
+      <input type="file" id="pmFile" accept="image/*"/>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn-cancel" onclick="closeProjectModal()" data-en="Cancel" data-uz="Bekor qilish">Cancel</button>
+      <button class="modal-btn-save" onclick="saveProject()" data-en="Save" data-uz="Saqlash">Save</button>
+    </div>
+  </div>
+</div>
+ 
+<section class="contact-section" id="contact">
+  <div class="section-label reveal" data-en="Get In Touch" data-uz="Bog'laning">Get In Touch</div>
+  <h2 class="section-title reveal" data-en="Let's Work Together" data-uz="Birgalikda Ishlaymiz">Let's Work Together</h2>
+  <p class="contact-desc reveal" data-en="Have a project in mind? I'd love to hear about it. Let's build something amazing together!" data-uz="Loyihangiz bormi? Men buni eshitishni xohlayman. Keling, birgalikda ajoyib narsa yarataylik!">
+    Have a project in mind? I'd love to hear about it. Let's build something amazing together!
+  </p>
+  <div class="contact-links reveal">
+    <a href="mailto:saidolim@gmail.com" class="contact-link">📧 Email</a>
+    <a href="https://t.me/Sa1dolim08" class="contact-link">✈️ Telegram</a>
+    <a href="https://github.com/saidolim" class="contact-link">💻 GitHub</a>
+    <a href="https://www.linkedin.com/in/saidolim-toshpulatov-10b89040a?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="contact-link">💼 LinkedIn</a>
+  </div>
+</section>
+ 
+<footer>
+  <div class="foot" data-en="© 2024 Saidolim. Built with ❤️ and <span>code</span>." data-uz="© 2024 Saidolim. ❤️ va <span>kod</span> bilan.">© 2024 Saidolim. Built with ❤️ and <span>code</span>.</div>
+  <div class="foot" data-en="Frontend Developer · Uzbekistan" data-uz="Frontend Dasturchisi · O'zbekiston">Frontend Developer · Uzbekistan</div>
+</footer>
+ 
+<script>
+  let lang = 'en';
+  function toggleLang() {
+    lang = lang === 'en' ? 'uz' : 'en';
+    document.querySelector('.lang-btn').textContent = lang === 'en' ? 'UZ' : 'EN';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.innerHTML = el.getAttribute('data-' + lang);
+    });
+  }
+ 
+  /* ---- Add Project feature ---- */
+  const STORAGE_KEY = 'sd_custom_projects';
+  const grid = document.getElementById('projectsGrid');
+  const addCard = document.getElementById('addProjectCard');
+  const modal = document.getElementById('projectModal');
+  const thumbColors = ['p1', 'p2', 'p3'];
+
+  function getCustomProjects() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch (e) { return []; }
+  }
+  function setCustomProjects(list) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+
+  function openProjectModal() { modal.classList.add('open'); }
+  function closeProjectModal() {
+    modal.classList.remove('open');
+    document.getElementById('pmTitle').value = '';
+    document.getElementById('pmDesc').value = '';
+    document.getElementById('pmTags').value = '';
+    document.getElementById('pmLink').value = '';
+    document.getElementById('pmFile').value = '';
+  }
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeProjectModal(); });
+
+  function buildProjectCard(project, index) {
+    const card = document.createElement('div');
+    card.className = 'project-card is-custom visible';
+
+    const thumb = document.createElement('div');
+    if (project.thumb) {
+      thumb.className = 'project-thumb custom-thumb';
+      thumb.style.backgroundImage = `url(${project.thumb})`;
+    } else {
+      thumb.className = 'project-thumb ' + thumbColors[index % thumbColors.length];
+      thumb.textContent = '🗂️';
+    }
+    card.appendChild(thumb);
+
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'project-card-remove';
+    removeBtn.type = 'button';
+    removeBtn.innerHTML = '×';
+    removeBtn.onclick = () => removeProject(index);
+    card.appendChild(removeBtn);
+
+    const body = document.createElement('div');
+    body.className = 'project-body';
+
+    const tagsWrap = document.createElement('div');
+    tagsWrap.className = 'project-tags';
+    (project.tags || []).forEach(t => {
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = t;
+      tagsWrap.appendChild(tag);
+    });
+    body.appendChild(tagsWrap);
+
+    const title = document.createElement('div');
+    title.className = 'project-title';
+    title.textContent = project.title;
+    body.appendChild(title);
+
+    const desc = document.createElement('p');
+    desc.className = 'project-desc';
+    desc.textContent = project.desc || '';
+    body.appendChild(desc);
+
+    if (project.link) {
+      const link = document.createElement('a');
+      link.className = 'project-link';
+      link.href = project.link;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = (lang === 'uz' ? "Ko'rish →" : 'View Project →');
+      body.appendChild(link);
+    } else {
+      const link = document.createElement('span');
+      link.className = 'project-link disabled';
+      link.textContent = (lang === 'uz' ? 'Hali joylanmagan' : 'Not deployed yet');
+      body.appendChild(link);
+    }
+
+    card.appendChild(body);
+    return card;
+  }
+
+  function renderCustomProjects() {
+    document.querySelectorAll('.project-card.is-custom').forEach(el => el.remove());
+    const list = getCustomProjects();
+    list.forEach((project, index) => {
+      const card = buildProjectCard(project, index);
+      grid.insertBefore(card, addCard);
+    });
+  }
+
+  function removeProject(index) {
+    const list = getCustomProjects();
+    list.splice(index, 1);
+    setCustomProjects(list);
+    renderCustomProjects();
+  }
+
+  function saveProject() {
+    const title = document.getElementById('pmTitle').value.trim();
+    if (!title) { document.getElementById('pmTitle').focus(); return; }
+    const desc = document.getElementById('pmDesc').value.trim();
+    const tags = document.getElementById('pmTags').value.split(',').map(t => t.trim()).filter(Boolean);
+    const link = document.getElementById('pmLink').value.trim();
+    const fileInput = document.getElementById('pmFile');
+    const file = fileInput.files[0];
+
+    function finalizeSave(thumbData) {
+      const list = getCustomProjects();
+      list.push({ title, desc, tags, link, thumb: thumbData || null });
+      setCustomProjects(list);
+      renderCustomProjects();
+      closeProjectModal();
+    }
+
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => finalizeSave(e.target.result);
+      reader.readAsDataURL(file);
+    } else {
+      finalizeSave(null);
+    }
+  }
+
+  renderCustomProjects();
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 90);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+ 
+  document.addEventListener('mousemove', (e) => {
+    const g = document.querySelector('.glow1');
+    if (g) { g.style.left=(e.clientX-275)+'px'; g.style.top=(e.clientY-275)+'px'; }
+  });
+</script>
+</body>
+</html>
+ 
